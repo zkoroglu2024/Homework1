@@ -1,0 +1,23 @@
+{% if comments %}
+<table>
+  <thead>
+    <tr><th>Author</th><th>Date &amp; time</th><th>Comment</th><th>Hashtags</th></tr>
+  </thead>
+  <tbody>
+    {% for c in comments %}
+    <tr>
+      <td>{{ c.author }}</td>
+      <td class="date">{{ c.datetime }}</td>
+      <td>{{ c.comment }}</td>
+      <td>
+        {% for tag in c.hashtags.split(',') if tag %}
+          <a class="tag" href="{{ url_for('search_page', query=tag) }}">{{ tag }}</a>
+        {% endfor %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No comments found.</p>
+{% endif %}

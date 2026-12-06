@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Comment Board{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ url_for('comments_page') }}">Comment Board</a></h1>
+    {% if user %}
+      <span class="who">Signed in as <b>{{ user }}</b> · <a href="{{ url_for('logout') }}">Log out</a></span>
+    {% endif %}
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+
+    <section class="card">
+      <h2>Search comments</h2>
+      <form action="{{ url_for('search_page') }}" method="get" class="row">
+        <input name="author" placeholder="Author" value="{{ author or '' }}">
+        <input name="query" placeholder="Words and #hashtags" value="{{ query or '' }}">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>Written by {{ author_name }}</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Search - Comment Board{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Search results ({{ comments|length }})</h2>
+  <p class="date">
+    Author: <b>{{ author or 'any' }}</b> · Items: <b>{{ query or 'none' }}</b>
+    · <a href="{{ url_for('comments_page') }}">Back to all comments</a>
+  </p>
+  {% include "table.html" %}
+</section>
+{% endblock %}

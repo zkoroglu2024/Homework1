@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  {% if user %}
+    <h2>New comment</h2>
+    <form method="post">
+      <textarea name="comment" rows="3" placeholder="Write your comment..." required></textarea>
+      <div class="row">
+        <input name="hashtags" placeholder="Hashtags, e.g. #NBA, #Heat">
+        <button type="submit">Post</button>
+      </div>
+    </form>
+  {% else %}
+    <h2>Enter your name to comment</h2>
+    <form method="post" class="row">
+      <input name="username" placeholder="Your name" required>
+      <button type="submit">Start</button>
+    </form>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>All comments ({{ comments|length }})</h2>
+  {% include "table.html" %}
+</section>
+{% endblock %}
